@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Júnior Medeiros · Realismo preto e cinza em Joinville</title>
+<meta name="description" content="Júnior Medeiros, tatuador há 20 anos e formado em design gráfico. Realismo preto e cinza, retratos, pets, fechamentos e reformas em Joinville, Santa Catarina.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Júnior Medeiros · Arte Final Tattoo">
+<meta property="og:description" content="Há 20 anos começando do mesmo jeito: com um desenho. Realismo preto e cinza em Joinville (SC).">
+<meta property="og:image" content="https://azeugral.github.io/junior-medeiros/img/og.jpg">
+<meta property="og:url" content="https://azeugral.github.io/junior-medeiros/">
+<link rel="icon" href="img/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-poster.webp" as="image">
+<link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body>
+<header class="topo" id="topo">
+  <nav class="menu menu-e" aria-label="Seções">
+    <a href="#trabalhos">Trabalhos</a><a href="#desenho">Do desenho à pele</a><a href="#reformas">Reformas</a>
+  </nav>
+  <a class="marca" href="#inicio" aria-label="Júnior Medeiros, início"><img src="img/selo.svg" alt="" width="52" height="52"></a>
+  <nav class="menu menu-d" aria-label="Mais">
+    <a href="#sobre">Sobre</a><a href="#estudio">Estúdio</a><a class="mc" href="#marcar">Orçamento</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
+</header>
+<div class="gaveta" id="gaveta" hidden>
+  <a href="#trabalhos">Trabalhos</a><a href="#desenho">Do desenho à pele</a><a href="#retratos">Da foto à pele</a><a href="#reformas">Reformas</a><a href="#sobre">Sobre</a><a href="#estudio">Estúdio</a>
+  <a class="bt bt-cor" href="#marcar">Pedir orçamento</a>
+</div>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="h-texto">
+    <p class="h-sobre">Arte Final Tattoo · Joinville, SC</p>
+    <h1 class="nome"><span>Júnior</span> <span>Medeiros</span><span class="sr">, tatuador de realismo preto e cinza em Joinville</span></h1>
+    <p class="mote">Há 20 anos começando do mesmo jeito: com um desenho.</p>
+    <div class="bts"><a class="bt bt-cor" href="#marcar">Pedir orçamento</a><a class="bt bt-linha" href="#trabalhos">Ver trabalhos</a></div>
+    <dl class="dados">
+      <div><dt>20 anos</dt><dd>de tatuagem</dd></div>
+      <div><dt>Realismo</dt><dd>preto e cinza</dd></div>
+      <div><dt>Design gráfico</dt><dd>formação</dd></div>
+    </dl>
+  </div>
+  <figure class="prova" aria-label="Peças prontas filmadas no estúdio de Júnior Medeiros">
+    <div class="tela">
+      <span class="corte c1" aria-hidden="true"></span><span class="corte c2" aria-hidden="true"></span><span class="corte c3" aria-hidden="true"></span><span class="corte c4" aria-hidden="true"></span>
+      <video id="filme" muted playsinline loop autoplay preload="auto" poster="img/hero-poster.webp" aria-hidden="true"></video>
+      <script>(function(v){v.src=matchMedia('(max-width:700px)').matches?'video/hero-m.mp4':'video/hero.mp4';v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});})(document.getElementById('filme'));</script>
+      <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+    </div>
+    <figcaption class="leg" id="leg" aria-live="off"><b id="legT">Indígena com cocar</b><span id="legL">Braço</span></figcaption>
+  </figure>
+</section>
+
+<section class="sec trabalhos" id="trabalhos">
+  <div class="cab rev">
+    <p class="chapeu">Portfólio</p>
+    <h2>Trabalhos</h2>
+    <p class="lead">Retratos, pets, animais, fé e fechamentos em realismo preto e cinza. Cada projeto desenhado do zero para o corpo de quem vai carregar.</p>
+  </div>
+  <div class="filtros" role="group" aria-label="Filtrar trabalhos">
+    <button class="on" data-f="todos">Todos</button><button data-f="ret">Retratos</button><button data-f="pet">Pets</button><button data-f="ani">Animais</button><button data-f="rel">Fé e mitologia</button><button data-f="fec">Fechamentos</button><button data-f="flo">Fineline e floral</button>
+  </div>
+  <div class="grade" id="grade"></div>
+  <div class="centro"><button class="bt bt-linha" id="mais">Ver mais trabalhos</button></div>
+</section>
+
+<section class="sec desenho" id="desenho">
+  <div class="cab rev">
+    <p class="chapeu">O processo</p>
+    <h2>Do desenho à pele</h2>
+    <p class="lead">“Minha primeira tatuagem fiz em mim mesmo. Eu só queria descobrir se aquilo que eu desenhava também poderia funcionar na pele.”</p>
+  </div>
+  <div class="filmes">
+    <figure class="rev"><div class="fr"><video data-src="video/pr1.mp4" poster="img/pr1.webp" muted playsinline loop preload="none" aria-label="Estêncil da costela-de-adão virando tatuagem"></video></div><figcaption>Costela-de-adão no vaso</figcaption></figure>
+    <figure class="rev"><div class="fr"><video data-src="video/pr2.mp4" poster="img/pr2.webp" muted playsinline loop preload="none" aria-label="Estêncil do olho na nuca virando tatuagem"></video></div><figcaption>Olho na nuca</figcaption></figure>
+    <figure class="rev"><div class="fr"><video data-src="video/pr3.mp4" poster="img/pr3.webp" muted playsinline loop preload="none" aria-label="Estêncil da ampulheta virando tatuagem"></video></div><figcaption>Ampulheta</figcaption></figure>
+    <figure class="rev"><div class="fr"><video data-src="video/pr4.mp4" poster="img/pr4.webp" muted playsinline loop preload="none" aria-label="Estêncil do cupido virando tatuagem"></video></div><figcaption>Cupido na costela</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec retratos" id="retratos">
+  <div class="cab rev">
+    <p class="chapeu">Retratos e homenagens</p>
+    <h2>Da foto à pele</h2>
+    <p class="lead">Um retrato feito para que uma lembrança importante continue ocupando um lugar que o tempo não apaga.</p>
+  </div>
+  <div class="quatro">
+    <figure class="rev"><div class="fr"><img src="img/prova/fp1.webp" alt="Metade foto, metade tatuagem: retrato de uma senhora sorrindo" width="960" height="1200"></div></figure>
+    <figure class="rev"><div class="fr"><img src="img/prova/fp2.webp" alt="Metade foto, metade tatuagem: retrato de um menino sorrindo" width="960" height="1200"></div></figure>
+    <figure class="rev"><div class="fr"><img src="img/prova/fp3.webp" alt="Metade foto, metade tatuagem: retrato de um menino" width="960" height="1200"></div></figure>
+    <figure class="rev"><div class="fr"><img src="img/prova/fp4.webp" alt="Metade foto, metade tatuagem: retrato de uma mulher de óculos" width="960" height="1200"></div></figure>
+  </div>
+  <p class="nota-c rev">Foto de referência à esquerda, tatuagem à direita.</p>
+</section>
+
+<section class="sec reformas" id="reformas">
+  <div class="cab rev">
+    <p class="chapeu">Reformas e coberturas</p>
+    <h2>Antes e depois</h2>
+    <p class="lead">“Até quando faço uma releitura, eu não penso em apagar história. Penso em transformar algo que já teve significado numa versão mais forte.”</p>
+  </div>
+  <div class="ad">
+    <figure class="rev"><div class="fr"><img src="img/prova/ad1.webp" alt="Medusa no antebraço antes e depois da reforma" width="960" height="1200"></div><figcaption><span>Antes</span><span>Depois</span></figcaption></figure>
+    <figure class="rev"><div class="fr"><img src="img/prova/ad2.webp" alt="Águia no peito antes e depois da reforma" width="960" height="1200"></div><figcaption><span>Antes</span><span>Depois</span></figcaption></figure>
+    <figure class="rev"><div class="fr"><img src="img/prova/ad3.webp" alt="Braço fechado com leão antes e depois da reforma" width="960" height="1200"></div><figcaption><span>Antes</span><span>Depois</span></figcaption></figure>
+    <figure class="rev"><div class="fr"><img src="img/prova/ad4.webp" alt="Retrato feminino com cocar antes e depois da reforma" width="960" height="1200"></div><figcaption><span>Antes</span><span>Depois</span></figcaption></figure>
+    <figure class="rev"><div class="fr"><img src="img/prova/ad5.webp" alt="Lótus na coluna antes e depois da reforma" width="960" height="1200"></div><figcaption><span>Antes</span><span>Depois</span></figcaption></figure>
+    <figure class="rev"><div class="fr"><img src="img/prova/ad6.webp" alt="Rosa nas costas antes e depois da cobertura" width="960" height="1200"></div><figcaption><span>Antes</span><span>Depois</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="sec sobre" id="sobre">
+  <div class="cab rev">
+    <p class="chapeu">O tatuador</p>
+    <h2>Júnior Medeiros</h2>
+  </div>
+  <div class="sobre-in">
+    <figure class="s-foto rev"><div class="fr"><img src="img/sobre.webp" alt="Júnior Medeiros desenhando no estúdio" width="960" height="1200"></div></figure>
+    <div class="s-txt">
+      <p class="rev">Há 20 anos ele começou desenhando e vendendo os próprios desenhos. A primeira tatuagem foi nele mesmo, para descobrir se aquilo que desenhava também funcionava na pele.</p>
+      <p class="rev">Formado em design gráfico, é especialista em realismo preto e cinza: retratos de pessoas e de pets, animais, temas de fé, fechamentos e reformas de tatuagens antigas.</p>
+      <p class="rev">Cada projeto começa numa conversa para entender não só o desenho, mas quem vai recebê-lo. Ele atende num estúdio próprio e intimista em Joinville, com hora marcada.</p>
+      <figure class="premio rev"><img src="img/premio.webp" alt="Troféu de Melhor Realismo da Expo Tattoo Floripa" width="1000" height="800"><figcaption>Melhor Realismo · Expo Tattoo Floripa</figcaption></figure>
+      <blockquote class="rev">“A tatuagem não é um produto. É uma história que você decide carregar.”</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sec marcar" id="marcar">
+  <div class="cab rev">
+    <p class="chapeu">Orçamento</p>
+    <h2>Sua tatuagem começa com um desenho</h2>
+    <p class="lead">Conte a ideia, o local e o tamanho. A mensagem chega pronta no WhatsApp do Júnior.</p>
+  </div>
+  <ol class="passos">
+    <li class="rev"><b>Conversa</b><p>Você conta a ideia e envia as referências ou a foto do retrato.</p></li>
+    <li class="rev"><b>Desenho</b><p>Um projeto exclusivo, pensado para a anatomia e para envelhecer bem.</p></li>
+    <li class="rev"><b>Sessão</b><p>No estúdio em Joinville, com hora marcada e só você no espaço.</p></li>
+    <li class="rev"><b>Cicatrização</b><p>Você recebe as orientações e manda a foto da peça cicatrizada.</p></li>
+  </ol>
+  <form class="form rev" id="form" novalidate>
+    <p class="f-tit">Pedir orçamento</p>
+    <label class="campo"><span>Nome</span><input name="nome" autocomplete="given-name" required></label>
+    <fieldset class="campo"><legend>Tema</legend>
+      <div class="chips">
+        <label><input type="radio" name="estilo" value="Retrato realista" checked><span>Retrato</span></label>
+        <label><input type="radio" name="estilo" value="Retrato de pet"><span>Pet</span></label>
+        <label><input type="radio" name="estilo" value="Animais"><span>Animais</span></label>
+        <label><input type="radio" name="estilo" value="Fé e mitologia"><span>Fé e mitologia</span></label>
+        <label><input type="radio" name="estilo" value="Fechamento"><span>Fechamento</span></label>
+        <label><input type="radio" name="estilo" value="Fineline e floral"><span>Fineline e floral</span></label>
+        <label><input type="radio" name="estilo" value="Ainda não sei"><span>Ainda não sei</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="campo"><legend>É reforma ou cobertura?</legend>
+      <div class="chips">
+        <label><input type="radio" name="cob" value="Não" checked><span>Não</span></label>
+        <label><input type="radio" name="cob" value="Sim, reforma"><span>Reforma</span></label>
+        <label><input type="radio" name="cob" value="Sim, cobertura"><span>Cobertura</span></label>
+      </div>
+    </fieldset>
+    <div class="duas">
+      <label class="campo"><span>Local do corpo</span><input name="local" placeholder="Ex.: antebraço direito"></label>
+      <label class="campo"><span>Tamanho</span>
+        <select name="tamanho"><option>Até 10 cm</option><option selected>Médio (10 a 20 cm)</option><option>Grande (mais de 20 cm)</option><option>Fechamento</option></select></label>
+    </div>
+    <label class="campo"><span>Conte a sua ideia</span><textarea name="ideia" id="ideia" rows="4" placeholder="Tema, referências, o que a tatuagem significa para você"></textarea></label>
+    <label class="campo"><span>Disponibilidade</span>
+      <select name="quando"><option>Qualquer dia</option><option>Dias de semana</option><option>Sábados</option></select></label>
+    <p class="erro" id="erro" hidden>Escreva o seu nome para continuar.</p>
+    <button class="bt bt-cor bt-largo" type="submit">Enviar pelo WhatsApp</button>
+  </form>
+</section>
+
+<section class="sec estudio" id="estudio">
+  <div class="cab rev">
+    <p class="chapeu">Joinville · SC</p>
+    <h2>O estúdio</h2>
+    <p class="lead">“Um espaço mais intimista, só eu e minha arte.” Atendimento individual, com hora marcada.</p>
+  </div>
+  <div class="est">
+    <figure class="est-foto rev"><div class="fr"><img src="img/estudio.webp" alt="Júnior Medeiros na mesa de desenho do estúdio" width="960" height="1200"></div></figure>
+    <div class="mapa rev"><div class="fr"><iframe title="Mapa do estúdio de Júnior Medeiros em Joinville" src="https://maps.google.com/maps?q=Rua%20Jaragu%C3%A1%2C%20910%2C%20Joinville%20SC&amp;z=16&amp;output=embed"></iframe></div></div>
+  </div>
+  <div class="morada rev">
+    <p>Rua Jaraguá, 910, sala 104<br>Joinville · Santa Catarina</p>
+    <p class="nota">Orçamentos pelo WhatsApp (47) 98427-2624.</p>
+    <div class="bts"><a class="bt bt-linha" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Jaragu%C3%A1%2C%20910%2C%20Joinville%20SC" target="_blank" rel="noopener">Abrir no mapa</a><a class="bt bt-linha" href="https://www.instagram.com/juniormedeirosart/" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <img class="r-selo" src="img/selo.svg" alt="Selo Júnior Medeiros Arte Final Tattoo" width="96" height="96">
+  <p>Realismo preto e cinza · Joinville, SC</p>
+  <p class="ass">Site por <a href="https://lrgz.com.br" target="_blank" rel="noopener">L R G Z</a></p>
+</footer>
+
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" id="lbX" aria-label="Fechar">✕</button>
+  <button class="lb-n lb-p" id="lbP" aria-label="Anterior">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><button class="bt bt-cor" id="lbQuero">Quero uma assim</button></figcaption></figure>
+  <button class="lb-n lb-s" id="lbS" aria-label="Próxima">›</button>
+</div>
+
+<script src="js/hero-legendas.js?v=1"></script>
+<script src="js/obras.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
