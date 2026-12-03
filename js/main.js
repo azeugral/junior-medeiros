@@ -3,29 +3,63 @@
   var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TEMAS = { ret: 'Retrato realista', pet: 'Retrato de pet', ani: 'Animais', rel: 'Fé e mitologia', fec: 'Fechamento', flo: 'Fineline e floral' };
 
-  /* ---------- hero: o filme das peças prontas, com a legenda de cada uma ---------- */
-  var hero = d.getElementById('inicio'), filme = d.getElementById('filme');
-  var leg = d.getElementById('leg'), legT = d.getElementById('legT'), legL = d.getElementById('legL'), barra = d.getElementById('barra');
-  var P = window.HERO.pecas, DUR = window.HERO.dur, atual = 0;
+  /* ---------- hero: artes em molduras sobre a mesa ----------
+     A moldura grande roda o filme das peças prontas (legenda na borda de baixo).
+     As menores trocam de arte, uma por vez, a cada 2,4 s. O nome ocupa a largura toda. */
+  var hero = d.getElementById('inicio'), filme = d.getElementById('filme'), nome = d.getElementById('nome');
+  var leg = d.getElementById('leg'), legT = d.getElementById('legT'), legL = d.getElementById('legL');
+  var P = window.HERO.pecas, atual = 0;
   function pecaEm(t) { var k = 0; for (var i = 0; i < P.length; i++) if (t >= P[i].t) k = i; return k; }
   function trocar(k) {
     if (k === atual) return; atual = k;
     leg.classList.add('troca');
     setTimeout(function () { legT.textContent = P[k].titulo; legL.textContent = P[k].local; leg.classList.remove('troca'); }, 300);
   }
-  function quadro() {
-    var t = filme.currentTime || 0, k = pecaEm(t);
-    trocar(k);
-    var ini = P[k].t, fim = k + 1 < P.length ? P[k + 1].t : DUR;
-    barra.style.transform = 'scaleX(' + Math.min(1, Math.max(0, (t - ini) / (fim - ini))).toFixed(3) + ')';
-    requestAnimationFrame(quadro);
-  }
   if (reduz) { filme.removeAttribute('autoplay'); filme.pause(); }
-  else requestAnimationFrame(quadro);
+  else filme.addEventListener('timeupdate', function () { trocar(pecaEm(filme.currentTime || 0)); });
   new IntersectionObserver(function (e) {
     if (reduz) return;
     if (e[0].isIntersecting) { var p = filme.play(); if (p && p.catch) p.catch(function () {}); } else filme.pause();
   }).observe(filme);
+
+  /* nome: encaixa na largura (1 linha no PC, 2 no celular, "Medeiros" manda) */
+  function encaixar() {
+    var cs = getComputedStyle(nome), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    var alvo = nome.clientWidth - pad, n2 = nome.querySelector('.n2'), duas = getComputedStyle(n2).display === 'block';
+    nome.style.fontSize = '100px';
+    var r1 = nome.querySelector('.n1').getBoundingClientRect(), r2 = n2.getBoundingClientRect();
+    var w = duas ? Math.max(r1.width, r2.width) : r2.right - r1.left;
+    var fs = Math.floor(100 * alvo / w * .995);
+    nome.style.fontSize = fs + 'px';
+    hero.style.setProperty('--nomeH', Math.ceil(nome.getBoundingClientRect().height) + 'px');
+  }
+  (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(encaixar);
+  encaixar();
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(encaixar, 120); });
+
+  /* molduras menores: troca de arte */
+  var POOL = ['02', '12', '25', '13', '15', '20', '05', '07', '10', '16', '18', '23', '24', '28', '30', '33', '34', '35', '36', '42', '47'];
+  var mols = [].slice.call(d.querySelectorAll('.mesa .mol:not(.m0)'));
+  POOL.forEach(function (n) { var im = new Image(); im.src = 'img/p/' + n + '.webp'; });
+  function emUso() { return mols.map(function (m) { var i = m.querySelector('img:last-child'); return i.getAttribute('src').slice(6, 8); }); }
+  var prox = 6, ultima = -1;
+  function trocaMol() {
+    var vis = mols.filter(function (m) { return m.offsetParent !== null; }); if (!vis.length) return;
+    var k; do { k = Math.floor(Math.random() * vis.length); } while (vis.length > 1 && k === ultima); ultima = k;
+    var m = vis[k], box = m.querySelector('.m-foto'), uso = emUso(), n;
+    do { n = POOL[prox % POOL.length]; prox++; } while (uso.indexOf(n) > -1);
+    var o = OBRAS.filter(function (x) { return x.n === n; })[0];
+    var im = d.createElement('img'); im.className = 'entra'; im.width = 720; im.height = 900;
+    im.alt = (o ? o.titulo : 'Tatuagem') + ', tatuagem de Júnior Medeiros'; im.src = 'img/p/' + n + '.webp';
+    box.appendChild(im);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { im.classList.add('on'); }); });
+    setTimeout(function () { [].slice.call(box.querySelectorAll('img')).slice(0, -1).forEach(function (v) { v.remove(); }); }, 800);
+  }
+  if (!reduz) {
+    var heroVis = true;
+    new IntersectionObserver(function (e) { heroVis = e[0].isIntersecting; }).observe(hero);
+    setTimeout(function () { setInterval(function () { if (heroVis && !d.hidden) trocaMol(); }, 2400); }, 2000);
+  }
   requestAnimationFrame(function () { setTimeout(function () { hero.classList.add('pronto'); }, 30); });
 
   /* ---------- topo e gaveta ---------- */

@@ -17,7 +17,8 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/hero-poster.webp" as="image">
-<link rel="stylesheet" href="css/site.css?v=1">
+<link rel="preload" href="img/p/02.webp" as="image">
+<link rel="stylesheet" href="css/site.css?v=3">
 </head>
 <body>
 <header class="topo" id="topo">
@@ -37,26 +38,22 @@
 
 <main>
 <section class="hero" id="inicio">
-  <div class="h-texto">
-    <p class="h-sobre">Arte Final Tattoo · Joinville, SC</p>
-    <h1 class="nome"><span>Júnior</span> <span>Medeiros</span><span class="sr">, tatuador de realismo preto e cinza em Joinville</span></h1>
-    <p class="mote">Há 20 anos começando do mesmo jeito: com um desenho.</p>
-    <div class="bts"><a class="bt bt-cor" href="#marcar">Pedir orçamento</a><a class="bt bt-linha" href="#trabalhos">Ver trabalhos</a></div>
-    <dl class="dados">
-      <div><dt>20 anos</dt><dd>de tatuagem</dd></div>
-      <div><dt>Realismo</dt><dd>preto e cinza</dd></div>
-      <div><dt>Design gráfico</dt><dd>formação</dd></div>
-    </dl>
+  <div class="mesa" id="mesa" aria-label="Tatuagens de Júnior Medeiros em molduras">
+    <figure class="mol m0">
+      <div class="m-foto"><video id="filme" muted playsinline loop autoplay preload="auto" poster="img/hero-poster.webp" aria-hidden="true"></video>
+      <script>(function(v){v.src=innerWidth>1400?'video/hero.mp4':'video/hero-m.mp4';v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});})(document.getElementById('filme'));</script></div>
+      <figcaption class="leg" id="leg"><b id="legT">Indígena com cocar</b><span id="legL">Braço</span></figcaption>
+    </figure>
+    <figure class="mol m1"><div class="m-foto"><img src="img/p/02.webp" alt="Golden retriever tatuado em realismo" width="720" height="900" fetchpriority="high"></div></figure>
+    <figure class="mol m2"><div class="m-foto"><img src="img/p/12.webp" alt="Rosto feminino com rosas tatuado no braço" width="720" height="900"></div></figure>
+    <figure class="mol m3"><div class="m-foto"><img src="img/p/25.webp" alt="Leão tatuado no antebraço" width="720" height="900"></div></figure>
+    <figure class="mol m4"><div class="m-foto"><img src="img/p/13.webp" alt="Husky tatuado em realismo" width="720" height="900"></div></figure>
+    <figure class="mol m5"><div class="m-foto"><img src="img/p/15.webp" alt="Poseidon tatuado no antebraço" width="720" height="900"></div></figure>
+    <figure class="mol m6"><div class="m-foto"><img src="img/p/20.webp" alt="Estátua grega e caveira tatuadas no antebraço" width="720" height="900"></div></figure>
   </div>
-  <figure class="prova" aria-label="Peças prontas filmadas no estúdio de Júnior Medeiros">
-    <div class="tela">
-      <span class="corte c1" aria-hidden="true"></span><span class="corte c2" aria-hidden="true"></span><span class="corte c3" aria-hidden="true"></span><span class="corte c4" aria-hidden="true"></span>
-      <video id="filme" muted playsinline loop autoplay preload="auto" poster="img/hero-poster.webp" aria-hidden="true"></video>
-      <script>(function(v){v.src=matchMedia('(max-width:700px)').matches?'video/hero-m.mp4':'video/hero.mp4';v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});})(document.getElementById('filme'));</script>
-      <div class="barra" aria-hidden="true"><i id="barra"></i></div>
-    </div>
-    <figcaption class="leg" id="leg" aria-live="off"><b id="legT">Indígena com cocar</b><span id="legL">Braço</span></figcaption>
-  </figure>
+  <p class="h-txt">Há 20 anos começando do mesmo jeito: com um desenho. Realismo preto e cinza, formação em design gráfico e estúdio próprio em Joinville, SC.</p>
+  <div class="bts h-bts"><a class="bt bt-cor" href="#marcar">Pedir orçamento</a><a class="bt bt-linha" href="#trabalhos">Ver trabalhos</a></div>
+  <h1 class="nome" id="nome"><span class="n1">Júnior</span> <span class="n2">Medeiros</span><span class="sr">, tatuador de realismo preto e cinza em Joinville</span></h1>
 </section>
 
 <section class="sec trabalhos" id="trabalhos">
@@ -213,6 +210,6 @@
 
 <script src="js/hero-legendas.js?v=1"></script>
 <script src="js/obras.js?v=1"></script>
-<script src="js/main.js?v=1"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
