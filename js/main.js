@@ -13,7 +13,15 @@
   function trocar(k) {
     if (k === atual) return; atual = k;
     leg.classList.add('troca');
-    setTimeout(function () { legT.textContent = P[k].titulo; legL.textContent = P[k].local; leg.classList.remove('troca'); }, 300);
+    setTimeout(function () { legT.textContent = P[k].titulo; legL.textContent = P[k].local; caber(); leg.classList.remove('troca'); }, 300);
+  }
+  /* legenda: nunca sai da moldura (diminui a letra se o título for longo) */
+  function caber() {
+    [legT, legL].forEach(function (el) {
+      el.style.fontSize = '';
+      var max = leg.clientWidth - 20, w = el.scrollWidth;
+      if (w > max) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * max / w * .98) + 'px';
+    });
   }
   if (reduz) { filme.removeAttribute('autoplay'); filme.pause(); }
   else filme.addEventListener('timeupdate', function () { trocar(pecaEm(filme.currentTime || 0)); });
@@ -35,7 +43,8 @@
   }
   (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(encaixar);
   encaixar();
-  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(encaixar, 120); });
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { encaixar(); caber(); }, 120); });
+  (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(caber);
 
   /* molduras menores: troca de arte */
   var POOL = ['02', '12', '25', '13', '15', '20', '05', '07', '10', '16', '18', '23', '24', '28', '30', '33', '34', '35', '36', '42', '47'];
